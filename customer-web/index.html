@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Stores on Proximo</title>
+    <!-- We're using a modern, lightweight CSS framework -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <!-- Our custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1 class="title">Proximo</h1>
+            <p>Find a local store near you.</p>
+        </header>
+
+        <div id="loading-indicator">
+            <article aria-busy="true">Loading local stores...</article>
+        </div>
+
+        <!-- This is where the list of stores will appear -->
+        <div id="store-list">
+            <!-- Stores will be injected here by app.js -->
+        </div>
+    </main>
+
+    <!-- Firebase SDKs (we are using version 9 for this syntax) -->
+    <!-- These MUST be -compat versions to use the "firebase.firestore()" syntax -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+
+    <!-- Our custom JavaScript file for this page -->
+    <script src="app.js"></script>
+</body>
+</html>

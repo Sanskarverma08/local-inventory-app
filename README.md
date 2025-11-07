@@ -1,77 +1,83 @@
-Proximity: The Local Inventory Scanner
+Proximo: A Multi-Merchant Local Inventory Platform
 
-A real-world project to help small, local businesses compete with e-commerce giants by making their in-store inventory discoverable online.
+Proximo is a complete, end-to-end platform that solves a major real-world problem: local store inventory is invisible online.
 
-1. The Real-World Problem
+While e-commerce giants like Amazon provide real-time search, local kirana stores, pharmacies, and electronics shops have no simple way to show customers what they have in stock. Proximo fixes this.
 
-We all want to "shop local," but it's incredibly inconvenient. When I need a specific item right now (like a specific battery, a charging cable, or a particular brand of tea), my only reliable option is to search Amazon.
+This project is a multi-tenant system with two main parts:
 
-Amazon has a search bar. My local mom-and-pop shop does not.
+A React Native Merchant App: A mobile app for store owners to register, log in, and easily scan their products to build a digital inventory.
 
-This project solves this "information gap" by giving small businesses a dead-simple way to put their inventory online, making it searchable for local customers.
+A Customer Web App: A public-facing website where customers can browse a directory of local stores and search their specific inventory in real-time.
 
-2. The Solution
+1. The Merchant App (scanner-poc)
 
-This is a two-part system:
+A cross-platform (iOS/Android) app built with React Native (Expo).
 
-1. The Merchant App (This PoC): A simple mobile app for the business owner. They don't need a computer or a complex POS system. They just:
+Features:
 
-Scan a product's barcode.
+Secure Authentication: Merchants can create a secure account (Email/Password) or log in. This is powered by Firebase Auth.
 
-Enter the quantity and price.
+Store Registration: On signup, a new store document is created in the Firestore database, linking the merchant's user ID to their "Store Name."
 
-Hit "Submit." That's it. The item is now in their public database.
+Rapid Barcode Scanning: Uses expo-camera to create a fast, native scanning experience.
 
-2. The Customer App (Web/Mobile): A simple search website for customers. They type "AA Batteries" and see a list of local stores that have them in stock right now, sorted by distance.
+Professional API Integration (Auto-Fill):
 
-3. Current Status: Proof-of-Concept (PoC)
+When a barcode is scanned, the app calls the barcodelookup.com API to find the product.
 
-This repository contains the initial PoC for the Merchant App, built in React Native (Expo).
+If found, the "Product Name" field is auto-filled, saving the merchant time.
 
-Functionality: The app successfully requests camera permissions, opens the camera (using expo-camera), and actively scans for real-world barcodes.
+Hybrid Fallback: If the product is a local item and not in the global database, the app correctly handles the "Not Found" case and allows for manual entry.
 
-Result: Upon a successful scan, it confirms the scan and displays the barcode data.
+Cloud Sync: The final product (with store_id, product name, and price) is saved to the products collection in Firestore.
 
-This proves the core technical challenge—a fast, reliable, and mobile-first scanning system—is 100% viable.
+2. The Customer Web App (customer-web)
 
-4. Planned Tech Stack
+A fast, responsive website built with HTML, CSS, and vanilla JavaScript.
 
-Frontend (Mobile): React Native (Expo) - Chosen for rapid, cross-platform (iOS/Android) development.
+Features:
 
-Backend: Firebase (Firestore) - Chosen for its real-time database, generous free tier, and easy integration with React Native. A real-time DB is perfect for inventory.
+Store Directory (index.html): The homepage queries the stores collection in Firestore and displays a list of all registered merchants.
 
-Search/Customer UI: A simple React or Next.js web app that queries the public-facing Firestore collection.
+Dynamic Store Pages (store.html):
 
-5. Next Steps
+Clicking a store passes its unique ID (store_id) via a URL parameter.
 
-The immediate next step is to connect this scanner to a Firebase backend.
+The store page queries the products collection in Firestore for all documents where("store_id", "==", storeId).
 
-Add a "Quantity" and "Price" input field.
+Real-Time Search: A live search bar filters the store's inventory by product name or barcode, all client-side.
 
-On "Submit," take the scannedData + quantity + price and POST it to a Firestore database.
+Deployment: The website is deployed and live on Firebase Hosting.
 
-Build the public-facing search page to query that data.
+Technical Stack
 
-How to Run This PoC
+Mobile App: React Native (Expo)
 
-Clone this repository:
+Website: HTML5, CSS3, Vanilla JavaScript
 
-git clone [https://github.com/YourUsername/local-inventory-app.git](https://github.com/YourUsername/local-inventory-app.git)
+Backend & Database: Firebase (Auth, Firestore, Hosting)
 
+Third-Party APIs: barcodelookup.com (for product data)
 
-Navigate to the project directory:
+How to Run This Project
 
-cd local-inventory-app/scanner-poc
+1. Run the Customer Web App
 
+Navigate to the customer-web folder.
 
-Install dependencies:
+Add your firebaseConfig object to the top of app.js and store.js.
 
-npm install
+Open index.html in your browser.
 
+(This project is also deployed live at [YOUR FIREBASE URL])
 
-Run the app:
+2. Run the Merchant Mobile App
 
-npx expo start
+Navigate to the scanner-poc folder.
 
+Run npm install.
 
-Scan the QR code with the Expo Go app on your physical iOS or Android device.
+Add your firebaseConfig keys and your barcodelookup.com API key to App.js.
+
+Run npx expo start -c and scan the QR code with the Expo Go app.

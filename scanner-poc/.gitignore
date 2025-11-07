@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+scanner-poc/node_modules
+
+# Hides your secret API keys
+scanner-poc/firebaseConfig.js

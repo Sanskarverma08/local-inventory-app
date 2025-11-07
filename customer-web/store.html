@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Inventory</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <!-- The store name will be loaded here by JS -->
+            <h1 class="title" id="store-name-title">Loading...</h1>
+            <p><a href="index.html">&larr; Back to all stores</a></p>
+        </header>
+
+        <!-- The Search Bar -->
+        <input 
+            type="search" 
+            id="search-bar" 
+            name="search"
+            placeholder="Search this store's products..."
+        >
+
+        <div id="loading-indicator">
+            <article aria-busy="true">Loading products...</article>
+        </div>
+
+        <!-- This is where the results will appear -->
+        <div id="results-list">
+            <!-- Products will be injected here by store.js -->
+        </div>
+
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+
+    <!-- Our new custom JavaScript file for this page -->
+    <script src="store.js"></script>
+</body>
+</html>
